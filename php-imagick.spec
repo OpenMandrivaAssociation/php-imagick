@@ -10,11 +10,12 @@
 Summary:	Provides a wrapper to the ImageMagick library for PHP
 Name:		php-%{modname}
 Version:	3.8.1
-Release:	1
+Release:	2
 Group:		Development/PHP
 License:	PHP License
 URL:		https://pecl.php.net/package/imagick
 Source0:	http://pecl.php.net/get/imagick-%{version}%{beta}.tgz
+Patch0:		imagick-php86-offsetof.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	slibtool
@@ -35,6 +36,7 @@ how to use it.
 %prep
 
 %setup -qn %{modname}-%{version}%{beta}
+%patch 0 -p1
 [ "../package.xml" != "/" ] && mv -f ../package.xml .
 
 # lib64 fixes
